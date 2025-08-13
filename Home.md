@@ -1,12 +1,11 @@
 # Jetson Nano ECU Wiki
 
-Welcome to the Jetson Nano ECU wiki (Team02-Course submodule). Use the sidebar to navigate.
+This wiki documents the ECU software (Jetson Nano) inside the Team02-Course monorepo.
 
-Pages:
-- Architecture
-- Build and Deploy
-- Communication and Data Model
-- Controllers (Manual, PID, MPC, Speed PID)
-- Perception (Lanes, Objects, ACC, LKAS, Signs/Lights)
-- Configuration
-- Tools
+Contents:
+- Architecture (docs/wiki/Architecture.md)
+- Executables (docs/wiki/Executables.md)
+- Modes and Automation (docs/wiki/Modes.md)
+- Data Flow (docs/wiki/DataFlow.md)
+- Build & Deploy (docs/wiki/BuildDeploy.md)
+- Tools (docs/wiki/Tools.md)
