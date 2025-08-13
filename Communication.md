@@ -1,4 +1,4 @@
-# Communication and Data Model
+# Communication
 
 Middleware:
 - Bridges CAN <-> Zenoh (battery, lights, speed, etc.)
