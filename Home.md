@@ -10,5 +10,3 @@ Pages:
 - Perception (Lanes, Objects, ACC, LKAS, Signs/Lights)
 - Configuration
 - Tools
-- Troubleshooting
-- Contributing
