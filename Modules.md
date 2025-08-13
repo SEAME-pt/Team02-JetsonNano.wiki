@@ -1,4 +1,4 @@
-# Executables
+# Modules
 
 Vehicle System (src/vehicle.cpp)
 - Maintains vehicle state (VSS-aligned), actuates chassis/body.
