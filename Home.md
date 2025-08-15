@@ -1,41 +1,65 @@
+# Welcome to the JetsonNano Wiki! 🚗
 
-# Welcome to the *JetsonNano* Wiki! 🚗
-
-The **JetsonNano module** contains the main vehicle control software, integrating sensors, decision-making, and actuation for autonomous driving.
-This repository is responsible for **real-time control**, **data fusion**, and **vehicle autonomy logic**.
+The JetsonNano module hosts the ECU software running on an NVIDIA Jetson Nano for an autonomous driving lab platform.
+It integrates perception, control, a CAN↔Zenoh middleware, and tooling used to operate the vehicle in manual and autonomous modes.
+This repo is a submodule of the Team02-Course monorepo.
 
 ---
 
 ## Documentation Pages
 
-* [**[Architecture](https://chatgpt.com/c/689f0881-c0ac-8325-a5c9-20bb8c9a48b2#)**](#) – Overview of software layers, ROS/Zenoh integration, and communication with other modules.
-* [**[Control System](https://chatgpt.com/c/689f0881-c0ac-8325-a5c9-20bb8c9a48b2#)**](#) – Longitudinal (ACC) and lateral (LKAS) controllers, PID tuning, and trajectory handling.
-* [**[Sensor Integration](https://chatgpt.com/c/689f0881-c0ac-8325-a5c9-20bb8c9a48b2#)**](#) – Details on CAN bus, camera, LiDAR/ultrasound, and IMU integration.
-* [**[Perception & Decision Making](https://chatgpt.com/c/689f0881-c0ac-8325-a5c9-20bb8c9a48b2#)**](#) – Interfaces with Machine Learning outputs (lane detection, object recognition).
-* [**[Safety & Fail-Safes](https://chatgpt.com/c/689f0881-c0ac-8325-a5c9-20bb8c9a48b2#)**](#) – Emergency braking, watchdogs, and safety conditions.
+- [Architecture](./Architecture.md) – Overview of executables, Zenoh IPC, and module interactions.
+- [Modules](./Modules.md) – Vehicle System, Middleware, Combined Controller (threads), Detection pipeline.
+- [Modes and Automation](./Modes.md) – SAE_0, SAE_1_LKAS, SAE_1_ACC, SAE_3, SAE_4 (SAE_2 planned).
+- [Data Flow](./DataFlow.md) – Topics and signal flow between Detection, Controller, and Middleware.
+- [Build & Deploy](./BuildDeploy.md) – Build steps, configs, and optional systemd services.
+- [Configuration](./Configuration.md) – Zenoh configs, calibration, and tuning.
+- [Tools](./Tools.md) – Camera calibration, PID tuning, system monitor, zenoh-router.
+- [Troubleshooting](./Troubleshooting.md) – Common issues and tips.
 
 ---
 
 ## Technical Highlights
 
-* **Language / Frameworks**: C++17, Zenoh middleware, ROS-like architecture.
-* **Real-Time Performance**: Optimized with multi-threading and lightweight message passing.
-* **Hardware Interfaces**: I²C (PCA9685, INA219), SPI, UART, and GPIO.
-* **Control Algorithms**:
-
-  * Longitudinal: ACC with speed control, stop-sign handling, and emergency braking.
-  * Lateral: Lane-keeping assist using perception data.
+- Language/Middleware: C++17, Zenoh pub/sub (no ROS).
+- Multi-threaded design:
+  - Combined Controller threads: ManualControl (Xbox), SteeringController (PID or MPC, one active), SpeedPidController.
+  - Detection: lane detection, object detection, trajectory definition, sign/light classification.
+- Hardware interfaces:
+  - CAN via Middleware (telemetry and actuation mapping).
+  - Camera input for perception (lane/object/sign pipelines).
+  - I²C for power/battery sensing (where applicable).
+- Control algorithms:
+  - Lateral: PID or MPC lane keeping (same runtime behavior today; MPC is drop-in alternative).
+  - Longitudinal: Speed PID; ACC supported via object tracking and distance estimation.
+  - TrajectoryDefinition by mode:
+    - SAE_4: adjusts trajectory to avoid obstacles (re-routing).
+    - SAE_3: keeps nominal trajectory (no obstacle-based re-routing).
+    - SAE_2: planned; would require ≥2 lanes to enable safe maneuvers.
 
 ---
 
-## Repo Structure
+## Repo Structure (summary)
 
 ```
 JetsonNano/
-├── src/                # Core control logic
-├── include/            # Header files
-├── sensors/            # Sensor drivers and wrappers
-├── control/            # Controllers (ACC, LKAS, etc.)
-├── safety/             # Fail-safes and watchdogs
-└── tests/              # Unit and integration tests
+├── src/                 # Core code (ADAS, Controllers, Communication, Detection, Vehicle, …)
+│   ├── Controllers/     # MPController, PidController, SpeedPidController, XboxController
+│   ├── Detection/       # LaneDetector, ObjectDetector, TrajectoryDefinition, ACC, …
+│   ├── MiddleWare/      # BatterySensor, Signals (CAN↔Zenoh)
+│   ├── Vehicle/         # Vehicle system internals
+│   ├── combinedControl.cpp
+│   ├── detection.cpp
+│   ├── middleware.cpp
+│   └── vehicle.cpp
+├── include/             # Headers (mirrors src/ structure)
+├── config/
+│   ├── Zenoh/           # *.json session/config for each executable
+│   └── Systemd/         # Optional systemd service units
+├── tools/               # cam_calibration, pid_calibrator, system_monitor, vss, zenoh-router
+├── docs/                # Diagrams (architecture.png) and wiki pages
+├── deploy/              # Dockerfiles and scripts for Jetson deployment
+└── tests/               # Unit/integration tests
 ```
+
+For detailed behavior, see the linked wiki pages above.
