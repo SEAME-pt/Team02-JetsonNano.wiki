@@ -1,5 +1,3 @@
-# Tools
-
 zenoh-router:
 - Bridge to cloud; InfluxDB plugin for telemetry.
 
