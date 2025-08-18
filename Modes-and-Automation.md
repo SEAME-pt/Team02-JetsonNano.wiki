@@ -1,5 +1,3 @@
-# Modes and Automation
-
 ## SAE Levels Implemented
 
 ### SAE_0
