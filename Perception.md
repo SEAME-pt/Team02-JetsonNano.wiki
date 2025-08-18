@@ -1,6 +1,5 @@
-# Perception
 
-The perception system processes camera inputs to understand the driving environment. It consists of three main components that work together to enable autonomous driving capabilities.
+**The perception system processes camera inputs to understand the driving environment. It consists of three main components that work together to enable autonomous driving capabilities.**
 
 ## Lane Detection
 
