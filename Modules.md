@@ -1,4 +1,4 @@
-- **Core executable modules and their key components in the JetsonNano ECU system.**
+**Core executable modules and their key components in the JetsonNano ECU system.**
 
 ## Vehicle System (src/vehicle.cpp)
 
