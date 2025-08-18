@@ -1,5 +1,3 @@
-# Data Flow
-
 Middleware
 - CAN → Zenoh: speed, battery, lights, etc.
 - Zenoh → CAN: steering, throttle, lights.
