@@ -1,5 +1,3 @@
-# Architecture
-
 - IPC: Zenoh pub/sub; Middleware bridges CAN ↔ Zenoh.
 - Executables:
   - Vehicle System (vehicle state + actuation)
