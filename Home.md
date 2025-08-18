@@ -8,14 +8,12 @@ This repo is a submodule of the Team02-Course monorepo.
 
 ## Documentation Pages
 
-- [Architecture](./Architecture.md) – Overview of executables, Zenoh IPC, and module interactions.
-- [Modules](./Modules.md) – Vehicle System, Middleware, Combined Controller (threads), Detection pipeline.
-- [Modes and Automation](./Modes.md) – SAE_0, SAE_1_LKAS, SAE_1_ACC, SAE_3, SAE_4 (SAE_2 planned).
-- [Data Flow](./DataFlow.md) – Topics and signal flow between Detection, Controller, and Middleware.
-- [Build & Deploy](./BuildDeploy.md) – Build steps, configs, and optional systemd services.
-- [Configuration](./Configuration.md) – Zenoh configs, calibration, and tuning.
-- [Tools](./Tools.md) – Camera calibration, PID tuning, system monitor, zenoh-router.
-- [Troubleshooting](./Troubleshooting.md) – Common issues and tips.
+- [Architecture](./Architecture.md) – System design and executables overview
+- [Modules](./Modules.md) – Core programs and their components
+- [Modes and Automation](./Modes-and-Automation.md) – SAE automation levels and behaviors
+- [Perception](./Perception.md) – Lane detection, object detection, and traffic classification
+- [Tools](./Tools.md) – Utilities for calibration, monitoring and telemetry
+- [Data Flow](./Data-Flow.md) – Signal routing between components
 
 ---
 
@@ -24,19 +22,24 @@ This repo is a submodule of the Team02-Course monorepo.
 - Language/Middleware: C++17, Zenoh pub/sub (no ROS).
 - Multi-threaded design:
   - Combined Controller threads: ManualControl (Xbox), SteeringController (PID or MPC, one active), SpeedPidController.
-  - Detection: lane detection, object detection, trajectory definition, sign/light classification.
+  - Detection threads: lane detection, object detection, trajectory definition, sign/light classification.
 - Hardware interfaces:
   - CAN via Middleware (telemetry and actuation mapping).
   - Camera input for perception (lane/object/sign pipelines).
-  - I²C for power/battery sensing (where applicable).
+  - I²C for power/battery sensing (INA219) and servo/motor control via PCA9685 PWM controllers.
 - Control algorithms:
-  - Lateral: PID or MPC lane keeping (same runtime behavior today; MPC is drop-in alternative).
-  - Longitudinal: Speed PID; ACC supported via object tracking and distance estimation.
+  - ADAS functions: ACC (Adaptive Cruise Control) and LKAS (Lane Keeping Assist System).
+  - Critical control measures:
+    - Emergency braking when obstacles detected in trajectory.
+    - Speed reduction at crosswalks and for yield signs.
+    - Adaptive velocity based on detected speed limit signs.
+    - Full stop response for stop signs and red traffic lights.
+    - Traffic light handling (red/yellow/green) with appropriate behaviors.
   - TrajectoryDefinition by mode:
     - SAE_4: adjusts trajectory to avoid obstacles (re-routing).
     - SAE_3: keeps nominal trajectory (no obstacle-based re-routing).
     - SAE_2: planned; would require ≥2 lanes to enable safe maneuvers.
-
+    
 ---
 
 ## Repo Structure (summary)
@@ -62,4 +65,4 @@ JetsonNano/
 └── tests/               # Unit/integration tests
 ```
 
-For detailed behavior, see the linked wiki pages above.
+For detailed behavior, see the linked wiki
