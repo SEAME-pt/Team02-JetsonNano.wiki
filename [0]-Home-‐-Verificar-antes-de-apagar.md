@@ -8,6 +8,16 @@ It integrates **perception, control, CAN↔Zenoh middleware**, and **tooling** u
 ---
 
 > acho que ate prefiro a lista de pontos...
+## Documentation Pages
+
+- [Architecture](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Architecture) – System design and executables overview  
+- [Modules](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Modules) – Core programs and their components  
+- [Modes and Automation](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Modes-and-Automation) – SAE automation levels and behaviors  
+- [Perception](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Perception) – Lane detection, object detection, and traffic classification  
+- [Tools](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Tools) – Utilities for calibration, monitoring and telemetry  
+- [Data Flow](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Data-Flow) – Signal routing between components  
+
+---
 
 ## Documentation Pages
 
