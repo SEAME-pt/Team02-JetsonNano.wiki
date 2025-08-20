@@ -1,4 +1,4 @@
-**JetsonNano**
+# JetsonNano
 
 The JetsonNano module hosts the ECU software running on an NVIDIA Jetson Nano for an autonomous driving lab platform.
 It integrates perception, control, a CAN↔Zenoh middleware, and tooling used to operate the vehicle in manual and autonomous modes.
