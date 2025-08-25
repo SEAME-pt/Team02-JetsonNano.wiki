@@ -10,10 +10,10 @@ This repo is a submodule of the Team02-Course repo.
 
 - [Architecture](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Architecture) – System design and executables overview  
 - [Modules](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Modules) – Core programs and their components  
-- [Modes and Automation](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Modes-and-Automation) – SAE automation levels and behaviors  
 - [Perception](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Perception) – Lane detection, object detection, and traffic classification  
-- [Tools](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Tools) – Utilities for calibration, monitoring and telemetry  
+- [Modes and Automation](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Modes-and-Automation) – SAE automation levels and behaviors  
 - [Data Flow](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Data-Flow) – Signal routing between components  
+- [Tools](https://github.com/SEAME-pt/Team02-JetsonNano/wiki/Tools) – Utilities for calibration, monitoring and telemetry  
 
 ---
 
