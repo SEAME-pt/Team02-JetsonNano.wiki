@@ -1,6 +1,6 @@
 # Perception
 
-![Diagrama de Arquitetura](https://github.com/SEAME-pt/Team02-JetsonNano/docs/perception.drawio.png)
+![Diagrama de Arquitetura](https://github.com/SEAME-pt/Team02-JetsonNano/raw/main/docs/perception.drawio.png)
 
 The perception system operates as a multithreaded pipeline, with each thread responsible for a specific stage in processing camera data for autonomous driving. Thread communication and data exchange are managed by a synchronization class using mutexes and condition variables.
 
