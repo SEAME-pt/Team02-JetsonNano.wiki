@@ -1,6 +1,6 @@
 Middleware
-- CAN → Zenoh: speed, battery, lights, etc.
-- Zenoh → CAN: steering, throttle, lights.
+- CAN → Zenoh: speed
+- Zenoh → CAN: lights, battery, automation levels, LKAS enable, ACC enable, emergency braking alerts
 
 Detection → Controller
 - lane_midpoint_error → PIDController (steering)
@@ -9,12 +9,5 @@ Detection → Controller
 - sign/light classifications → behavior adjustments (speed/brake)
 
 Controller → Middleware
-- Control outputs: steering angle, throttle
 - Body: lights, hazards, indicators
-
-Mode control
-- Example: Vehicle/1/ADAS/Enable and related keys.
-- Controllers switch sources and reset integrators on mode changes.
-
-Notes
-- Exact key expressions are defined in config/Zenoh/*.json and Communication publishers/subscribers.
+- Automation signals: lights, automation levels, LKAS enable, ACC

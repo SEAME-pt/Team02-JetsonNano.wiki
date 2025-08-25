@@ -25,8 +25,10 @@ The Middleware module bridges CAN bus communications with Zenoh, enabling seamle
 - **Signals**: Main CAN↔Zenoh bridge for bidirectional communication
 
 **Responsibilities:**
-- CAN → Zenoh: Publishes vehicle telemetry (speed, battery, lights)
-- Zenoh → CAN: Subscribes to control commands (steering, throttle, lights)
+- Receives current speed from Arduino and publishes it via Zenoh (so the system has up-to-date speed)
+- Publishes battery sensor data via Zenoh and CAN
+- Subscribes on Zenoh for control commands (e.g., lights) and sends them via CAN
+- Relays other control signals (autonomous level, emergency braking alerts, etc.) from Zenoh to CAN or to the Raspberry Pi cluster as needed
 - Provides standardized Zenoh interfaces for vehicle communication
 
 ## Combined Controller (src/combinedControl.cpp)
@@ -50,7 +52,6 @@ The Combined Controller handles all vehicle control functions, from manual input
   - Determines optimal desired speed based on trajectory/curves
 - In both cases:
   - SpeedPidController handles the actual throttle control to reach the desired speed target
-  - Minimizes error between current speed and desired speed (whether from PID or MPC)
 - Subscribes to perception outputs (when in autonomous modes)
 - Publishes control commands to Middleware
 
@@ -59,7 +60,7 @@ The Combined Controller handles all vehicle control functions, from manual input
 The Detection module processes camera inputs to understand the environment, detecting lanes, objects, signs, and lights.
 
 **Key Components:**
-- **LaneDetector**: Processes images to detect lane boundaries
+- **LaneDetector**: Uses a deep learning model to segment and identify lane boundaries from camera frames
 - **ObjectDetector**: Identifies vehicles, pedestrians, signs, and road surfaces
 - **TrajectoryDefinition**: Generates path planning based on lane/object fusion
 - **TrafficSignClassifier**: Classifies detected signs and lights
@@ -68,25 +69,11 @@ The Detection module processes camera inputs to understand the environment, dete
 
 **Responsibilities:**
 - Captures and processes camera frames
-- Detects lane boundaries and calculates midpoint error
+- Runs model inference for lane segmentation
+- Calculates lane midpoint error
 - Identifies objects and classifies them
 - Determines road/non-road segments
 - Generates trajectory for autonomous steering
 - Classifies traffic signs and lights
 - Triggers emergency braking when needed
 - Publishes perception outputs to Combined Controller
-
-## Communication (src/Communication/)
-
-While not a standalone executable, the Communication components facilitate standardized messaging across modules.
-
-**Key Components:**
-- **ControllerPublisher**: Sends control commands
-- **LaneDetectorPublisher**: Publishes lane detection results
-- **SensoringPublisher**: Shares sensor data
-- **VSSSubscriber/VSSQueryable**: VSS-aligned interfaces
-
-**Responsibilities:**
-- Standardizes message formatting
-- Encapsulates Zenoh pub/sub operations
-- Provides VSS-aligned communication interfaces

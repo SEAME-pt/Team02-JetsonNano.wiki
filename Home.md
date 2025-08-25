@@ -2,7 +2,7 @@
 
 The JetsonNano module hosts the ECU software running on an NVIDIA Jetson Nano for an autonomous driving lab platform.
 It integrates perception, control, a CAN↔Zenoh middleware, and tooling used to operate the vehicle in manual and autonomous modes.
-This repo is a submodule of the Team02-Course monorepo.
+This repo is a submodule of the Team02-Course repo.
 
 ---
 
@@ -19,10 +19,10 @@ This repo is a submodule of the Team02-Course monorepo.
 
 ## Technical Highlights
 
-- Language/Middleware: C++17, Zenoh pub/sub (no ROS).
+- Language/Middleware: C++17, Zenoh pub/sub.
 - Multi-threaded design:
   - Combined Controller threads: ManualControl (Xbox), SteeringController (PID or MPC, one active), SpeedPidController.
-  - Detection threads: lane detection, object detection, trajectory definition, sign/light classification.
+  - Detection threads: camera, lane detection, object detection, sign/light classification, trajectory definition.
 - Hardware interfaces:
   - CAN via Middleware (telemetry and actuation mapping).
   - Camera input for perception (lane/object/sign pipelines).
